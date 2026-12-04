@@ -1,0 +1,20 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "react"],
+  "categories": {
+    "correctness": "error"
+  },
+  "options": {
+    "typeAware": true,
+    "typeCheck": true
+  },
+  "rules": {
+    "unicorn/empty-brace-spaces": "error"
+    // "react/rules-of-hooks": "error"
+    // "react/set-state-in-render": "error",
+    // "react/set-state-in-effect": "error"
+  },
+  "env": {
+    "builtin": true
+  }
+}
