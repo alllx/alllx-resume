@@ -1,18 +1,12 @@
-import {
-  isRouteErrorResponse,
-  Links,
-  Meta,
-  Outlet,
-  Scripts,
-  ScrollRestoration,
-} from 'react-router';
+import {isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration} from 'react-router';
+import {StrictMode} from 'react';
 
-import type { Route } from './+types/root';
+import type {Route} from './+types/root';
 import './app.css';
-import { Header } from './header';
+import {Header} from './Header/Header';
 
 export const links: Route.LinksFunction = () => [
-  { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+  {rel: 'preconnect', href: 'https://fonts.googleapis.com'},
   {
     rel: 'preconnect',
     href: 'https://fonts.gstatic.com',
@@ -24,12 +18,13 @@ export const links: Route.LinksFunction = () => [
   },
 ];
 
-export function Layout({ children }: React.PropsWithChildren) {
+export function Layout({children}: React.PropsWithChildren) {
   return (
     <html lang="en" data-theme="light">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="light dark" />
         <Meta />
         <Links />
       </head>
@@ -44,16 +39,18 @@ export function Layout({ children }: React.PropsWithChildren) {
 
 export default function App() {
   return (
-    <div className="flex min-h-screen flex-col w-full min-w-[375px]">
-      <Header />
-      <div className="mx-auto flex w-full min-w-0 flex-1 max-w-3xl px-4 py-12">
-        <Outlet />
+    <StrictMode>
+      <div className="flex min-h-screen flex-col w-full min-w-[375px]">
+        <Header />
+        <div className="mx-auto flex w-full min-w-0 flex-1 max-w-3xl px-4 py-12">
+          <Outlet />
+        </div>
       </div>
-    </div>
+    </StrictMode>
   );
 }
 
-export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
+export function ErrorBoundary({error}: Route.ErrorBoundaryProps) {
   let message = 'Oops!';
   let details = 'An unexpected error occurred.';
   let stack: string | undefined;

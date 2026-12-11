@@ -1,6 +1,6 @@
-import { type RouteConfig, index, route } from '@react-router/dev/routes';
+import {type RouteConfig, index, route} from '@react-router/dev/routes';
 
 export default [
-  index('routes/home.tsx'),
-  route('contact-form', 'routes/contact-form.tsx'),
+  index('Routes/Home.tsx'),
+  route('contact-form', 'Routes/ContactForm.tsx'),
 ] satisfies RouteConfig;

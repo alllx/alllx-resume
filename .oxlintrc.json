@@ -10,9 +10,6 @@
   },
   "rules": {
     "unicorn/empty-brace-spaces": "error"
-    // "react/rules-of-hooks": "error"
-    // "react/set-state-in-render": "error",
-    // "react/set-state-in-effect": "error"
   },
   "env": {
     "builtin": true
