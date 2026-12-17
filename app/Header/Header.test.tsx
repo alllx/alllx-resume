@@ -18,7 +18,10 @@ function mockSystemTheme(initialTheme: Theme) {
     removeEventListener: vi.fn(),
   } as unknown as MediaQueryList;
 
-  vi.stubGlobal('matchMedia', vi.fn(() => mediaQuery));
+  vi.stubGlobal(
+    'matchMedia',
+    vi.fn(() => mediaQuery),
+  );
 
   return (theme: Theme) => {
     matches = theme === 'dark';
@@ -53,16 +56,15 @@ describe('Header', () => {
 
     expect(screen.getByRole('link', {name: 'alllx'}).getAttribute('href')).toBe('/');
     expect(screen.getByRole('link', {name: 'Home'}).getAttribute('href')).toBe('/');
-    expect(screen.getByRole('link', {name: 'Contact Form'}).getAttribute('href')).toBe(
-      '/contact-form',
-    );
+    expect(screen.getByRole('link', {name: 'Experience'}).getAttribute('href')).toBe('/experience');
+    expect(screen.getByRole('link', {name: 'Contact'}).getAttribute('href')).toBe('/contact-form');
     expect(screen.getByRole('navigation', {name: 'Main navigation'})).toBeTruthy();
   });
 
   it('marks the current route as active', () => {
     renderHeader('/contact-form');
 
-    expect(screen.getByRole('link', {name: 'Contact Form'}).className).toContain(
+    expect(screen.getByRole('link', {name: 'Contact'}).className).toContain(
       'bg-blue-600 text-white',
     );
     expect(screen.getByRole('link', {name: 'Home'}).className).not.toContain('bg-blue-600');

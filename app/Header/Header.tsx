@@ -71,7 +71,7 @@ export function Header() {
       >
         <NavLink
           to="/"
-          className="text-2xl font-semibold text-gray-950 hover:text-blue-600 dark:text-white dark:hover:text-blue-400"
+          className="text-2xl font-semibold text-gray-950 hover:text-blue-600 dark:text-white dark:hover:text-blue-400 text-nowrap"
         >
           {Array.from('alllx').map((letter, index) => (
             <span
@@ -83,17 +83,18 @@ export function Header() {
           ))}
         </NavLink>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 max-[450px]:gap-1">
           {[
             {to: '/', label: 'Home', end: true},
-            {to: '/contact-form', label: 'Contact Form', end: false},
+            {to: '/experience', label: 'Experience', end: false},
+            {to: '/contact-form', label: 'Contact', end: false},
           ].map(({to, label, end}) => (
             <NavLink
               key={to}
               to={to}
               end={end}
               className={({isActive}) =>
-                `rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                `rounded-md px-3 py-2 max-[450px]:px-2 text-sm font-medium transition-colors ${
                   isActive
                     ? 'bg-blue-600 text-white'
                     : 'text-gray-700 hover:bg-gray-100 hover:text-gray-950 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white'
@@ -107,7 +108,7 @@ export function Header() {
             type="button"
             onClick={toggleTheme}
             aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-            className="cursor-pointer rounded-md px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
+            className="cursor-pointer rounded-md px-3 py-2 max-[450px]:px-2 text-sm font-medium text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
             title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
           >
             {theme === 'dark' ? (
@@ -121,7 +122,7 @@ export function Header() {
             onClick={useSystemTheme}
             aria-label="Use system theme"
             aria-pressed={themePreference === 'system'}
-            className={`cursor-pointer rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+            className={`cursor-pointer rounded-md px-3 py-2 max-[450px]:px-2 text-sm font-medium transition-colors ${
               themePreference === 'system'
                 ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-300'
                 : 'text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800'
