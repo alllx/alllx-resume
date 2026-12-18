@@ -2,10 +2,11 @@ export function Home() {
   return (
     <main className="flex flex-1 w-full flex-col gap-12">
       <section className="dark:text-white">
-        <header className="border-b border-b-gray-400 border-b-2 pb-0.5">
+        <header className="border-b-gray-400 border-b-2 pb-1">
           <h1 className="mb-3 text-2xl font-bold">Alexander Yamkov</h1>
           <p className="text-gray-600 dark:text-gray-400">
-            Sarasota, FL |{' '}
+            Sarasota, FL
+            <span className="text-gray-400"> | </span>
             <a
               className="hover:text-blue-600 dark:text-white dark:hover:text-blue-400"
               href="https://linkedin.com/in/yamkov"
@@ -14,15 +15,24 @@ export function Home() {
             >
               linkedin.com/in/yamkov
             </a>
+            <span className="text-gray-400"> | </span>
+            <a
+              className="hover:text-blue-600 dark:text-white dark:hover:text-blue-400"
+              href="https://github.com/alllx"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              github.com/alllx
+            </a>
           </p>
         </header>
       </section>
       <section className="dark:text-white">
-        <h2 className="mb-6 text-2xl font-bold border-b border-b-gray-400 pb-0.5">position</h2>
+        <h2 className="mb-6 text-2xl font-bold border-b border-b-gray-400 pb-1">position</h2>
         <p className="text-lg">Senior Frontend Engineer</p>
       </section>
       <section className="dark:text-white">
-        <h2 className="mb-6 text-2xl font-bold border-b border-b-gray-400 pb-0.5">summary</h2>
+        <h2 className="mb-6 text-2xl font-bold border-b border-b-gray-400 pb-1">summary</h2>
         <p>
           I am a frontend engineer experienced in building single-page web applications from
           scratch—from configuring build environments to writing unit and end-to-end tests. My

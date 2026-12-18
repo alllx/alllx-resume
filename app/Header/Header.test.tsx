@@ -57,12 +57,12 @@ describe('Header', () => {
     expect(screen.getByRole('link', {name: 'alllx'}).getAttribute('href')).toBe('/');
     expect(screen.getByRole('link', {name: 'Home'}).getAttribute('href')).toBe('/');
     expect(screen.getByRole('link', {name: 'Experience'}).getAttribute('href')).toBe('/experience');
-    expect(screen.getByRole('link', {name: 'Contact'}).getAttribute('href')).toBe('/contact-form');
+    expect(screen.getByRole('link', {name: 'Contact'}).getAttribute('href')).toBe('/contact');
     expect(screen.getByRole('navigation', {name: 'Main navigation'})).toBeTruthy();
   });
 
   it('marks the current route as active', () => {
-    renderHeader('/contact-form');
+    renderHeader('/contact');
 
     expect(screen.getByRole('link', {name: 'Contact'}).className).toContain(
       'bg-blue-600 text-white',

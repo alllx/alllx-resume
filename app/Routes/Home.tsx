@@ -3,8 +3,8 @@ import type {Route} from '../+types/root';
 
 export function meta(_args: Route.MetaArgs) {
   return [
-    {title: 'alllx portfolio'},
-    {name: 'description', content: "Welcome to alllx's portfolio!"},
+    {title: 'alllx resume'},
+    {name: 'description', content: "Welcome to alllx's resume!"},
     {tagName: 'link', rel: 'author', href: 'https://github.com/alllx'},
     {name: 'author', content: 'Alexander Yamkov'},
   ];

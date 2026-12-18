@@ -3,16 +3,16 @@ import {ContactForm} from '../ContactForm/ContactForm';
 
 export function meta(_args: Route.MetaArgs) {
   return [
-    {title: 'alllx portfolio - Contact Form'},
+    {title: 'alllx resume - Contact'},
     {
       name: 'description',
-      content: 'Have questions or want to get in touch? Fill out the contact form below!',
+      content: 'Example of the contact form',
     },
     {name: 'author', content: 'Alexander Yamkov'},
     {tagName: 'link', rel: 'author', href: 'https://github.com/alllx'},
   ];
 }
 
-export default function ContactFormRoute() {
+export default function ContactRoute() {
   return <ContactForm />;
 }

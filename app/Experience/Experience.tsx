@@ -15,7 +15,7 @@ export function Experience() {
           {experienceData.entries.map((entry) => (
             <article
               key={`${entry.company}-${entry.period}`}
-              className="grid gap-3 border-b border-gray-200 pb-8 last:border-0 dark:border-gray-800 md:grid-cols-[minmax(10rem,0.7fr)_2fr] md:gap-8"
+              className="grid gap-3 border-b border-gray-200 pb-8 last:border-0 dark:border-gray-800 md:grid-cols-[minmax(10rem,0.7fr)_2fr] md:gap-8 mb-8"
             >
               <div className="text-sm text-gray-600 dark:text-gray-400">
                 <p className="font-semibold text-gray-900 dark:text-gray-100">{entry.company}</p>
