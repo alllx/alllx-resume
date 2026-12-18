@@ -2,6 +2,7 @@ import {useEffect, useState} from 'react';
 import {MoonIcon} from '@heroicons/react/16/solid';
 import {ComputerDesktopIcon, SunIcon} from '@heroicons/react/24/outline';
 import {NavLink} from 'react-router';
+import heroImage from '../images/hero.jpeg';
 
 type Theme = 'light' | 'dark';
 type ThemePreference = Theme | 'system';
@@ -64,10 +65,10 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-gray-200 bg-white/95 backdrop-blur dark:border-gray-800 dark:bg-gray-950/95">
+    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur dark:border-gray-800 dark:bg-gray-950/95">
       <nav
         aria-label="Main navigation"
-        className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3"
+        className="mx-auto flex max-w-4xl items-center justify-between px-4 py-3 gap-1 border-b border-gray-200"
       >
         <NavLink
           to="/"
@@ -87,7 +88,7 @@ export function Header() {
           {[
             {to: '/', label: 'Home', end: true},
             {to: '/experience', label: 'Experience', end: false},
-            {to: '/contact-form', label: 'Contact', end: false},
+            {to: '/contact', label: 'Contact', end: false},
           ].map(({to, label, end}) => (
             <NavLink
               key={to}
@@ -104,6 +105,8 @@ export function Header() {
               {label}
             </NavLink>
           ))}
+        </div>
+        <div className="flex items-center gap-1 max-[450px]:gap-0">
           <button
             type="button"
             onClick={toggleTheme}
@@ -133,6 +136,13 @@ export function Header() {
           </button>
         </div>
       </nav>
+      <div className="mx-auto flex max-w-4xl">
+        <img
+          src={heroImage}
+          alt="hero image"
+          className="block h-auto w-full dark:mask-[linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"
+        />
+      </div>
     </header>
   );
 }

@@ -1,5 +1,5 @@
-import { Activity, startTransition, useActionState, useState, ViewTransition } from 'react';
-import { Link } from 'react-router';
+import {Activity, startTransition, useActionState, useState, ViewTransition} from 'react';
+import {Link} from 'react-router';
 
 type ContactFormState = {
   error: string | null;
@@ -21,7 +21,7 @@ export function ContactForm() {
       });
 
       if (formData.get('topic') === 'error') {
-        return { error: 'An error occurred', submission: null };
+        return {error: 'An error occurred', submission: null};
       }
 
       startTransition(() => {
@@ -42,7 +42,7 @@ export function ContactForm() {
         },
       };
     },
-    { error: null, submission: null },
+    {error: null, submission: null},
   );
 
   function returnToForm() {
@@ -52,7 +52,7 @@ export function ContactForm() {
   }
 
   return (
-    <main className="flex w-full min-w-0 items-center justify-center">
+    <main className="flex w-full min-w-0 items-start justify-center">
       <ViewTransition>
         {state.submission && displayFormDataToggle && (
           <section

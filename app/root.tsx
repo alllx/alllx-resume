@@ -40,9 +40,9 @@ export function Layout({children}: React.PropsWithChildren) {
 export default function App() {
   return (
     <StrictMode>
-      <div className="flex min-h-screen flex-col w-full min-w-[375px]">
+      <div className="flex min-h-screen flex-col w-full min-w-sm">
         <Header />
-        <div className="mx-auto flex w-full min-w-0 flex-1 max-w-3xl px-4 py-12">
+        <div className="mx-auto flex w-full min-w-0 flex-1 max-w-4xl px-4 py-12">
           <Outlet />
         </div>
       </div>
