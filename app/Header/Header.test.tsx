@@ -61,6 +61,39 @@ describe('Header', () => {
     expect(screen.getByRole('navigation', {name: 'Main navigation'})).toBeTruthy();
   });
 
+  it('keeps the navigation sticky and compacts it after scrolling past the threshold', () => {
+    renderHeader();
+
+    const navigation = screen.getByRole('navigation', {name: 'Main navigation'});
+    const originalScrollY = Object.getOwnPropertyDescriptor(window, 'scrollY');
+
+    expect(navigation.className).toContain('sticky');
+    expect(screen.getByRole('link', {name: 'alllx'}).className).toContain('text-2xl');
+
+    try {
+      Object.defineProperty(window, 'scrollY', {configurable: true, value: 224});
+      fireEvent.scroll(window);
+
+      expect(screen.getByRole('link', {name: 'alllx'}).className).toContain('text-2xl');
+
+      Object.defineProperty(window, 'scrollY', {configurable: true, value: 225});
+      fireEvent.scroll(window);
+
+      expect(screen.getByRole('link', {name: 'alllx'}).className).toContain('text-xl');
+
+      Object.defineProperty(window, 'scrollY', {configurable: true, value: 0});
+      fireEvent.scroll(window);
+
+      expect(screen.getByRole('link', {name: 'alllx'}).className).toContain('text-2xl');
+    } finally {
+      if (originalScrollY) {
+        Object.defineProperty(window, 'scrollY', originalScrollY);
+      } else {
+        Reflect.deleteProperty(window, 'scrollY');
+      }
+    }
+  });
+
   it('marks the current route as active', () => {
     renderHeader('/contact');
 

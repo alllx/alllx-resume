@@ -20,8 +20,12 @@
   color-scheme: dark;
 }
 
+.app-shell {
+  overflow-anchor: none;
+}
+
 html,
 body {
   @apply bg-white dark:bg-gray-950;
-  overflow-x: auto;
+  overflow-x: clip;
 }
